@@ -142,7 +142,7 @@ class InMemorySpoolman:
 
     def add_filament(self, name='PLA Basic', material='PLA', vendor='TestVendor',
                      color_hex='FF0000', extruder_temp=220, bed_temp=55,
-                     density=1.24, external_id=None, multi_color_hexes=None):
+                     density=1.24, external_id=None, multi_color_hexes=None, extra=None):
         vid = self.add_vendor(vendor)
         fid = self._take_id('filament')
         self.filaments[fid] = {
@@ -152,6 +152,7 @@ class InMemorySpoolman:
             'settings_bed_temp': bed_temp,
             'external_id': external_id,
             'vendor': dict(self.vendors[vid]),
+            'extra': {k: json.dumps(v) for k, v in (extra or {}).items()},
         }
         if multi_color_hexes:
             # Spoolman leaves color_hex unset on a multi-colour filament
